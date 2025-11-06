@@ -1,0 +1,14 @@
+PNY GeForce RTX 4090
+La PNY RTX 4090 es una GPU de alto rendimiento basada en la arquitectura Ada Lovelace, con 24 GB de memoria GDDR6X. Diseñada para gaming en 4K, creación de contenido intensiva y aplicaciones de IA, ofrece trazado de rayos de última generación, DLSS 3 y conectividad avanzada en un diseño robusto y confiable.
+
+ASUS ROG Strix Gaming GeForce RTX 4080
+La ASUS ROG Strix RTX 4080 combina potencia y diseño premium, con 16 GB de memoria GDDR6X y arquitectura Ada Lovelace. Ideal para gaming en 4K y trabajos creativos exigentes, incorpora triple ventilador Axial-tech, iluminación RGB, overclocking optimizado y soporte para DLSS 3 y ray tracing de alto nivel.
+
+ASUS ROG Astral Gaming GeForce RTX 5080
+La ASUS ROG Astral Gaming RTX 5080 (basada en arquitectura Blackwell) lleva el rendimiento gráfico a un nuevo nivel con 16 GB GDDR7, eficiencia energética mejorada y soporte para DLSS 4 y ray tracing avanzado. Pensada para juegos AAA en 4K y tareas profesionales, con diseño térmico optimizado y estética futurista.
+
+ASUS ROG Astral Gaming GeForce RTX 5090
+La ASUS ROG Astral Gaming RTX 5090 es la GPU tope de gama con arquitectura Blackwell, 32 GB de memoria GDDR7 y potencia sin compromisos. Perfecta para gaming extremo, IA, edición 3D y simulaciones pesadas. Ofrece DLSS 4, trazado de rayos mejorado y un sistema de refrigeración de última generación con diseño premium.
+
+ASUS ROG Strix Gaming GeForce RTX 4090
+La ASUS ROG Strix RTX 4090 combina el poder de la arquitectura Ada Lovelace con un diseño premium, triple ventilador Axial-tech y 24 GB de memoria GDDR6X. Optimizada para gaming 4K, creación de contenido y entornos profesionales, ofrece máximo rendimiento, estabilidad y personalización RGB.

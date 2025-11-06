@@ -1,0 +1,15 @@
+Intel Core i9-14900K
+El Intel Core i9-14900K es un procesador de 14.ª generación con 24 núcleos (8 Performance + 16 Efficient) y 32 hilos, alcanzando hasta 6.0 GHz con Intel Thermal Velocity Boost. Ideal para gaming extremo, edición de video y tareas de alto rendimiento. Soporta memoria DDR4 y DDR5, y utiliza el socket LGA1700.
+
+Intel Core i7-14700K
+El Intel Core i7-14700K ofrece 20 núcleos (8P+12E) y 28 hilos, con una frecuencia turbo de hasta 5.6 GHz. Brinda un excelente equilibrio entre rendimiento y eficiencia para usuarios avanzados, gaming competitivo y creación de contenido. Compatible con DDR4/DDR5 y socket LGA1700.
+
+Intel Core i5-14600K
+El Intel Core i5-14600K cuenta con 14 núcleos (6P+8E) y 20 hilos, alcanzando hasta 5.3 GHz en modo turbo. Es ideal para jugadores exigentes y tareas creativas sin comprometer el presupuesto. Soporta memoria DDR4/DDR5 y funciona con el socket LGA1700.
+
+Intel Core i3-14100F
+El Intel Core i3-14100F es una opción económica de 4 núcleos y 8 hilos, con frecuencias de hasta 4.7 GHz. Perfecto para PCs de oficina, tareas cotidianas y gaming ligero. No incluye gráficos integrados, requiere GPU dedicada. Compatible con DDR4/DDR5 y socket LGA1700.
+
+Intel Core i9-13900K
+El Intel Core i9-13900K es un procesador de 13.ª generación con 24 núcleos (8P+16E) y 32 hilos, capaz de llegar a 5.8 GHz. Diseñado para entusiastas, ofrece un rendimiento excepcional en juegos, edición y tareas intensivas. Soporta DDR4/DDR5 y socket LGA1700.
+

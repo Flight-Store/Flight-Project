@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASRock Phantom Gaming RX 7900 XTX</title>
+    <link rel="icon" type="image/png"
+        href="../assets/logo/icon.png">
+    <link rel="stylesheet"
+        href="../css/estilogramd5.css">
+    <link rel="stylesheet" href="../css/estilos-comunes.css">
+</head>
+
+<body>
+
+    <div class="topbar-terciaria">
+        <div class="topbar-terciaria-left">
+            <a href="../index.html">
+                <img src="../assets/logo/imag_2sin_azul.png"
+                    alt="Logo Flight" class="topbar-terciaria-logo">
+            </a>
+        </div>
+
+        <div class="topbar-terciaria-center">
+            <form class="topbar-terciaria-form">
+                <input type="text" class="topbar-terciaria-input" placeholder="Buscar productos...">
+                <button type="submit" class="topbar-terciaria-btn">
+                    <img src="../assets/iconos/lupa.png"
+                        alt="Buscar" class="topbar-terciaria-icono">
+                </button>
+            </form>
+        </div>
+
+        <div class="topbar-terciaria-right">
+            <a href="Flight-Favoritos.html" class="topbar-terciaria-icono-link">
+                <img src="../assets/iconos/favorito.png"
+                    alt="Favoritos" class="topbar-terciaria-img">
+                <span class="contador-terciaria">0</span>
+            </a>
+            <a href="#" class="topbar-terciaria-icono-link" id="icono-moneda-terciaria">
+                <img src="../assets/iconos/moneda.png"
+                    alt="Cambio de moneda" class="topbar-terciaria-img">
+            </a>
+            <a href="Flight-Carrito.html" class="topbar-terciaria-icono-link">
+                <img src="../assets/iconos/carrito.png"
+                    alt="Carrito" class="topbar-terciaria-img">
+                <span class="contador-terciaria">0</span>
+            </a>
+            <a href="Flight-Usuario.html" class="topbar-terciaria-icono-link">
+                <img src="../assets/iconos/usuario.png"
+                    alt="Usuario" class="topbar-terciaria-img">
+            </a>
+        </div>
+    </div>
+
+    <header>
+        <h1 class="titulo-principal">ASRock Phantom Gaming RX 7900 XTX</h1>
+        <div class="titulo-animado"></div>
+    </header>
+
+    <main class="producto-detalle">
+        <div class="producto-imagen">
+            <img src="../assets/productos-detalle/GraficaAmd-5.png"
+                alt="Gráfica ASRock Phantom Gaming RX 7900 XTX" width="300">
+        </div>
+
+        <div class="producto-info">
+            <p class="producto-precio" data-precio-usd="2136"><strong>Precio:</strong> US$2136</p>
+            <p><strong>Descripción:</strong> La ASRock Phantom Gaming RX 7900 XTX es la versión tope de la línea RDNA 3 con 24 GB de GDDR6 en bus de 384 bits, diseñada para gaming extremo en 4K, con gran ancho de banda, cooling robusto, Infinity Cache de segunda generación y soporte para FSR y ray tracing avanzado.</p>
+
+            <button class="boton-comprar" onclick="comprarProducto()">Comprar ahora</button>
+            <button class="boton-favorito" id="btn-favorito" onclick="toggleFavorito()">Agregar a favoritos</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Flight Hardware Store | Todos los derechos reservados</p>
+    </footer>
+
+    <script src="../js/flight-funciones.js"></script>
+    <script>
+        const producto = {
+            id: 'amdgraf5',
+            nombre: 'ASRock Phantom Gaming RX 7900 XTX',
+            precioUSD: 2136,
+            categoria: 'Gráficas AMD'
+        };
+
+        function comprarProducto() {
+            agregarAlCarrito(producto);
+        }
+
+        function toggleFavorito() {
+            const btnFavorito = document.getElementById('btn-favorito');
+            if (esFavorito(producto.id)) {
+                quitarFavorito(producto.id);
+                btnFavorito.textContent = 'Agregar a favoritos';
+                btnFavorito.classList.remove('activo');
+            } else {
+                agregarFavorito(producto);
+                btnFavorito.textContent = 'En favoritos';
+                btnFavorito.classList.add('activo');
+            }
+        }
+
+        function actualizarEstadoFavorito() {
+            const btnFavorito = document.getElementById('btn-favorito');
+            if (esFavorito(producto.id)) {
+                btnFavorito.textContent = 'En favoritos';
+                btnFavorito.classList.add('activo');
+            } else {
+                btnFavorito.textContent = 'Agregar a favoritos';
+                btnFavorito.classList.remove('activo');
+            }
+        }
+
+        document.getElementById('icono-moneda-terciaria').addEventListener('click', (e) => {
+            e.preventDefault();
+            mostrarSelectorMoneda();
+        });
+
+        function actualizarContadoresTerciaria() {
+            const favoritos = obtenerFavoritos();
+            const carrito = obtenerCarrito();
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            
+            const contadoresFavoritos = document.querySelectorAll('.topbar-terciaria-icono-link .contador-terciaria');
+            contadoresFavoritos.forEach((contador, index) => {
+                if (index === 0) {
+                    contador.textContent = favoritos.length;
+                    contador.style.display = favoritos.length > 0 ? 'inline' : 'none';
+                } else if (index === 2) {
+                    contador.textContent = totalItems;
+                    contador.style.display = totalItems > 0 ? 'inline' : 'none';
+                }
+            });
+        }
+
+        actualizarEstadoFavorito();
+        actualizarPrecios();
+        actualizarContadoresTerciaria();
+    </script>
+</body>
+
+</html>

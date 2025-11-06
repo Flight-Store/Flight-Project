@@ -1,0 +1,159 @@
+# INSTRUCCIONES PARA COMPLETAR LA IMPLEMENTACIÓN
+
+Este documento explica cómo completar la actualización de todas las páginas de productos para que funcionen con el sistema de carrito, favoritos, moneda y búsqueda.
+
+## Archivos Creados
+
+### JavaScript Principal
+- `ACTUALDATA/JS/flight-funciones.js` - Contiene todas las funcionalidades principales
+
+### Páginas HTML Nuevas
+- `ACTUALDATA/HTML Paginas/Flight-Carrito.html` - Página del carrito de compras
+- `ACTUALDATA/HTML Paginas/Flight-Favoritos.html` - Página de favoritos
+- `ACTUALDATA/HTML Paginas/Flight-Usuario.html` - Página de login/registro
+- `ACTUALDATA/HTML Paginas/Flight-Busqueda.html` - Página de resultados de búsqueda
+
+### Archivos CSS
+- `ACTUALDATA/CSS/estilos-comunes.css` - Estilos compartidos (diálogos, botones)
+- `ACTUALDATA/CSS/estilos-carrito.css` - Estilos para página de carrito
+- `ACTUALDATA/CSS/estilos-favoritos.css` - Estilos para página de favoritos
+- `ACTUALDATA/CSS/estilos-usuario.css` - Estilos para página de usuario
+- `ACTUALDATA/CSS/estilos-busqueda.css` - Estilos para página de búsqueda
+
+## Cómo Actualizar las Páginas de Productos Individuales
+
+Para cada página de producto (Flight-Producto*.html), necesitas:
+
+1. **Agregar los estilos CSS comunes** en el `<head>`:
+```html
+<link rel="stylesheet" href="C:\Users\Santiago\Music\Proyecto Flight29oct - copia\ACTUALDATA\CSS\estilos-comunes.css">
+```
+
+2. **Actualizar el topbar** para incluir los enlaces correctos (ver Flight-Productoamd1.html como ejemplo)
+
+3. **Agregar el atributo data-precio-usd al precio**:
+```html
+<p class="producto-precio" data-precio-usd="699"><strong>Precio:</strong> US$699</p>
+```
+
+4. **Agregar botones de comprar y favoritos**:
+```html
+<button class="boton-comprar" onclick="comprarProducto()">Comprar ahora</button>
+<button class="boton-favorito" id="btn-favorito" onclick="toggleFavorito()">Agregar a favoritos</button>
+```
+
+5. **Agregar el script JavaScript al final del body**:
+```html
+<script src="C:\Users\Santiago\Music\Proyecto Flight29oct - copia\ACTUALDATA\JS\flight-funciones.js"></script>
+<script>
+    const producto = {
+        id: 'amd1',  // Cambiar según el producto
+        nombre: 'Ryzen 9 9950X3D',  // Cambiar según el producto
+        precioUSD: 699,  // Cambiar según el producto
+        categoria: 'Procesadores AMD'  // Cambiar según el producto
+    };
+
+    function comprarProducto() {
+        agregarAlCarrito(producto);
+    }
+
+    function toggleFavorito() {
+        const btnFavorito = document.getElementById('btn-favorito');
+        if (esFavorito(producto.id)) {
+            quitarFavorito(producto.id);
+            btnFavorito.textContent = 'Agregar a favoritos';
+            btnFavorito.classList.remove('activo');
+        } else {
+            agregarFavorito(producto);
+            btnFavorito.textContent = 'En favoritos';
+            btnFavorito.classList.add('activo');
+        }
+    }
+
+    function actualizarEstadoFavorito() {
+        const btnFavorito = document.getElementById('btn-favorito');
+        if (esFavorito(producto.id)) {
+            btnFavorito.textContent = 'En favoritos';
+            btnFavorito.classList.add('activo');
+        } else {
+            btnFavorito.textContent = 'Agregar a favoritos';
+            btnFavorito.classList.remove('activo');
+        }
+    }
+
+    document.getElementById('icono-moneda').addEventListener('click', (e) => {
+        e.preventDefault();
+        mostrarSelectorMoneda();
+    });
+
+    actualizarEstadoFavorito();
+    actualizarPrecios();
+</script>
+```
+
+## Mapeo de IDs de Productos
+
+Usa estos IDs para cada producto:
+
+**Procesadores Intel:**
+- intel1 - Intel Core i9-14900K
+- intel2 - Intel Core i7-14700K
+- intel3 - Intel Core i3-14100F
+- intel4 - Intel Core i5-14600K
+- intel5 - Intel Core i9-13900K
+
+**Procesadores AMD:**
+- amd1 - Ryzen 9 9950X3D
+- amd2 - Ryzen 7 9800X3D
+- amd3 - Ryzen 7 7800X3D
+- amd4 - Ryzen 5 5600X
+- amd5 - Ryzen 7 5800X
+
+**Gráficas Nvidia:**
+- nvidia1 - PNY GeForce RTX 4090 24GB
+- nvidia2 - ASUS ROG Strix GeForce RTX 4080 OC
+- nvidia3 - ASUS ROG Astral GeForce RTX 5080
+- nvidia4 - ASUS ROG Astral GeForce RTX 5090
+- nvidia5 - ASUS ROG Strix GeForce RTX 4090 OC
+
+**Gráficas AMD:**
+- gramd1 - GIGABYTE GAMING RX 7900 XTX
+- gramd2 - GIGABYTE GAMING RX 9070 XT
+- gramd3 - GIGABYTE GAMING RX 7900 XT
+- gramd4 - ASROCK PHANTOM GAMING RX 7900 XT
+- gramd5 - ASROCK PHANTOM GAMING RX 7900 XTX
+
+**Motherboards:**
+- mother1 - ASRock X870E Taichi
+- mother2 - B650E AORUS MASTER
+- mother3 - MSI MAG Z790 Tomahawk WiFi
+- mother4 - ASUS ROG Strix Z790E Gaming WiFi
+- mother5 - MSI MPG B650 Carbon WiFi
+
+## Cómo Actualizar las Páginas Secundarias
+
+Para las páginas secundarias (Flight-ProcesadorAmd.html, Flight-GraficaNvidia.html, etc.):
+
+1. Agregar el CSS común en el `<head>`
+2. Actualizar el topbar con los enlaces correctos
+3. Agregar `data-precio-usd` a cada precio
+4. Agregar el script JavaScript al final
+
+Ver Flight-ProcesadorIntel.html como ejemplo completo.
+
+## Funcionalidades Implementadas
+
+✅ **Sistema de Favoritos** - Agregar/quitar productos de favoritos
+✅ **Sistema de Carrito** - Agregar productos, modificar cantidades, eliminar
+✅ **Cambio de Moneda** - Soporte para USD, EUR, UYU, CLP, ARS, COP, BRL
+✅ **Buscador** - Buscar productos por nombre, categoría, tipo o precio
+✅ **Sistema de Usuario** - Registro e inicio de sesión (almacenado en localStorage)
+✅ **Diálogo de Confirmación** - Al agregar al carrito, pregunta si quiere comprar o seguir comprando
+
+## Notas Importantes
+
+- Todos los datos se almacenan en localStorage del navegador
+- Los precios se convierten automáticamente según la moneda seleccionada
+- El buscador busca en todos los productos definidos en PRODUCTOS_BASE en flight-funciones.js
+- Los contadores de favoritos y carrito se actualizan automáticamente en todas las páginas
+

@@ -1,0 +1,14 @@
+Motherboard ASRock X870E Taichi
+La ASRock X870E Taichi es una motherboard premium para procesadores AMD Ryzen con socket AM5, compatible con la nueva generación de CPUs y memoria DDR5. Ofrece conectividad PCIe 5.0 en GPU y almacenamiento, Wi-Fi 7, LAN 2.5G, y robusta fase de poder para overclocking avanzado. Ideal para entusiastas y creadores exigentes.
+
+Motherboard B650E AORUS MASTER
+La B650E AORUS MASTER de Gigabyte soporta procesadores AMD Ryzen AM5 con memoria DDR5 y PCIe 5.0 para SSDs M.2. Integra Wi-Fi 6E, LAN 2.5G, diseño térmico avanzado y construcción de alta calidad, siendo una opción excelente para usuarios exigentes que buscan rendimiento sin llegar al costo de una X670.
+
+Motherboard MSI MAG Z790 Tomahawk WiFi
+La MSI MAG Z790 Tomahawk WiFi es una placa base robusta para procesadores Intel de 12.ª, 13.ª y 14.ª generación (LGA1700), con soporte para DDR5, PCIe 5.0, Wi-Fi 6E y LAN 2.5G. Ofrece excelente relación precio-rendimiento, ideal para builds de alto rendimiento en gaming y productividad.
+
+Motherboard ASUS ROG Strix Z790-E Gaming WiFi
+La ASUS ROG Strix Z790-E Gaming WiFi está diseñada para los gamers entusiastas, con soporte para CPUs Intel de hasta 14.ª gen, DDR5, PCIe 5.0, Wi-Fi 6E y robusto VRM. Incluye características premium como AI Overclocking, Audio SupremeFX y múltiples puertos M.2 con disipación avanzada.
+
+Motherboard MSI MPG B650 Carbon WiFi
+La MSI MPG B650 Carbon WiFi es una placa base moderna para procesadores AMD AM5, con soporte para memoria DDR5, PCIe 5.0 para SSDs, Wi-Fi 6E y LAN 2.5G. Su diseño enfocado en el rendimiento y estética premium la convierten en una excelente opción para gamers y creadores.

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intel Core i9-14900K</title>
+    <link rel="icon" type="image/png"
+        href="../assets/logo/icon.png">
+    <link rel="stylesheet"
+        href="../css/estilointel1.css">
+    <link rel="stylesheet" href="../css/estilos-comunes.css">
+</head>
+
+<body>
+
+    
+    <section class="topbar">
+        <div class="topbar-left">
+            <a href="../index.html">
+                <img
+                    class="topbar-logo"
+                    src="../assets/logo/imag_2sin_azul.png"
+                    alt="Flight Logo"
+                />
+            </a>
+        </div>
+
+        <div class="topbar-center">
+            <form class="topbar-form">
+                <input type="text" placeholder="Buscar productos..." class="topbar-busqueda" />
+                <button type="submit" class="topbar-buscar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icono-buscar">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <div class="topbar-right">
+            <a href="Flight-Favoritos.html" class="topbar-icono">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-img">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/>
+                </svg>
+                <span class="contador">0</span>
+            </a>
+            <a href="#" class="topbar-icono" id="icono-moneda">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-img">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v12M15 9a3 3 0 1 0-6 0M9 15a3 3 0 1 0 6 0"/>
+                    <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+                </svg>
+            </a>
+            <a href="Flight-Carrito.html" class="topbar-icono">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-img">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                    <path d="M3 6h18"/>
+                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                <span class="contador">0</span>
+            </a>
+            <span class="topbar-total">U$D 0.00</span>
+            <a href="Flight-Usuario.html" class="topbar-login">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-img">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    
+    <header>
+        <h1 class="titulo-principal">Intel Core i9-14900K</h1>
+        <div class="titulo-animado"></div>
+    </header>
+
+    
+    <main class="producto-detalle">
+        <div class="producto-imagen">
+            <img src="../assets/productos-detalle/ProcesadorIntel-1.png"
+                alt="Procesador Intel Core i9-14900K" width="300">
+        </div>
+
+        <div class="producto-info">
+            <p class="producto-precio" data-precio-usd="440"><strong>Precio:</strong> US$440</p>
+            <p><strong>Descripción:</strong> El Intel Core i9-14900K es un procesador de 14.ª generación con 24 núcleos
+                (8 Performance + 16 Efficient) y 32 hilos, alcanzando hasta 6.0 GHz con Intel Thermal Velocity Boost.
+                Ideal para gaming extremo, edición de video y tareas de alto rendimiento. Soporta memoria DDR4 y DDR5, y
+                utiliza el socket LGA1700.</p>
+
+            <button class="boton-comprar" onclick="comprarProducto()">Comprar ahora</button>
+            <button class="boton-favorito" id="btn-favorito" onclick="toggleFavorito()">Agregar a favoritos</button>
+        </div>
+    </main>
+
+   
+    <footer>
+        <p>© 2025 Flight Hardware Store | Todos los derechos reservados</p>
+    </footer>
+
+    <script src="../js/flight-funciones.js"></script>
+    <script>
+        const producto = {
+            id: 'intel1',
+            nombre: 'Intel Core i9-14900K',
+            precioUSD: 440,
+            categoria: 'Procesadores Intel'
+        };
+
+        function comprarProducto() {
+            agregarAlCarrito(producto);
+        }
+
+        function toggleFavorito() {
+            const btnFavorito = document.getElementById('btn-favorito');
+            if (esFavorito(producto.id)) {
+                quitarFavorito(producto.id);
+                btnFavorito.textContent = 'Agregar a favoritos';
+                btnFavorito.classList.remove('activo');
+            } else {
+                agregarFavorito(producto);
+                btnFavorito.textContent = 'En favoritos';
+                btnFavorito.classList.add('activo');
+            }
+        }
+
+        function actualizarEstadoFavorito() {
+            const btnFavorito = document.getElementById('btn-favorito');
+            if (esFavorito(producto.id)) {
+                btnFavorito.textContent = 'En favoritos';
+                btnFavorito.classList.add('activo');
+            } else {
+                btnFavorito.textContent = 'Agregar a favoritos';
+                btnFavorito.classList.remove('activo');
+            }
+        }
+
+        function actualizarContadoresTerciaria() {
+            const favoritos = obtenerFavoritos();
+            const carrito = obtenerCarrito();
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            
+            const contadores = document.querySelectorAll('.contador');
+            contadores.forEach((contador) => {
+                const parent = contador.closest('.topbar-icono');
+                if (parent && parent.href.includes('favoritos')) {
+                    contador.textContent = favoritos.length;
+                    contador.style.display = favoritos.length > 0 ? 'inline' : 'none';
+                } else if (parent && parent.href.includes('carrito')) {
+                    contador.textContent = totalItems;
+                    contador.style.display = totalItems > 0 ? 'inline' : 'none';
+                }
+            });
+        }
+
+        document.getElementById('icono-moneda').addEventListener('click', (e) => {
+            e.preventDefault();
+            mostrarSelectorMoneda();
+        });
+
+        actualizarEstadoFavorito();
+        actualizarPrecios();
+        actualizarContadoresTerciaria();
+    </script>
+</body>
+
+</html>

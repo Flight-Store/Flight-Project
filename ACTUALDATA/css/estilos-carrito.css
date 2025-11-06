@@ -1,0 +1,228 @@
+/* ============================================
+   ESTILOS PARA PÁGINA DE CARRITO
+   ============================================ */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+.carrito-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.carrito-titulo {
+    text-align: center;
+    color: #333;
+    margin: 30px 0;
+    font-size: 36px;
+}
+
+.carrito-vacio {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.carrito-vacio p {
+    font-size: 20px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.carrito-items {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.carrito-item {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    gap: 20px;
+}
+
+.carrito-item:last-child {
+    border-bottom: none;
+}
+
+.carrito-item-imagen {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.carrito-item-info {
+    flex: 1;
+}
+
+.carrito-item-info h3 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 20px;
+}
+
+.carrito-item-info .precio {
+    font-size: 22px;
+    font-weight: bold;
+    color: #41c035;
+    margin: 10px 0;
+}
+
+.carrito-item-controles {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.cantidad-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cantidad-control button {
+    width: 35px;
+    height: 35px;
+    border: 2px solid #ddd;
+    background-color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.cantidad-control button:hover {
+    border-color: #41c035;
+    background-color: #f0f8f0;
+}
+
+.cantidad-control span {
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 30px;
+    text-align: center;
+}
+
+.btn-eliminar {
+    padding: 8px 16px;
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-eliminar:hover {
+    background-color: #ee5a5a;
+}
+
+.carrito-resumen {
+    background-color: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 20px;
+}
+
+.carrito-resumen h2 {
+    margin-top: 0;
+    color: #333;
+    font-size: 24px;
+}
+
+.resumen-linea {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 16px;
+}
+
+.resumen-linea:last-child {
+    border-bottom: none;
+}
+
+.resumen-total {
+    font-size: 24px;
+    font-weight: bold;
+    color: #41c035;
+    margin-top: 10px;
+}
+
+.btn-finalizar-compra {
+    width: 100%;
+    padding: 16px;
+    background-color: #41c035;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-finalizar-compra:hover {
+    background-color: #35a029;
+}
+
+.btn-finalizar-compra:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.btn-continuar-comprando {
+    width: 100%;
+    padding: 14px;
+    background-color: #0d187e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.btn-continuar-comprando:hover {
+    background-color: #0a1358;
+}
+
+@media (max-width: 768px) {
+    .carrito-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .carrito-item-controles {
+        width: 100%;
+    }
+    
+    .cantidad-control {
+        justify-content: center;
+    }
+}
+

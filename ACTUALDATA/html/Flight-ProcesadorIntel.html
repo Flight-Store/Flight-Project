@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flight - Procesadores Intel</title>
+
+   
+    <link rel="icon" type="image/png" href="../assets/logo/icon.png" />
+
+    
+    <link rel="stylesheet" href="../css/estilosintel.css" />
+    <link rel="stylesheet" href="../css/estilos-comunes.css" />
+</head>
+
+<body>
+
+
+<section class="topbar">
+    <div class="topbar-left">
+        <a href="../index.html">
+            <img
+                class="topbar-logo"
+                src="../assets/logo/imag_2sin_azul.png"
+                alt="Flight Logo"
+            />
+        </a>
+    </div>
+
+    <div class="topbar-center">
+        <form class="topbar-form">
+            <input type="text" placeholder="Buscar productos..." class="topbar-busqueda" />
+            <button type="submit" class="topbar-buscar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icono-buscar">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <div class="topbar-right">
+        <a href="Flight-Favoritos.html" class="topbar-icono">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-img">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/>
+            </svg>
+            <span class="contador">0</span>
+        </a>
+        <a href="#" class="topbar-icono" id="icono-moneda">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-img">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v12M15 9a3 3 0 1 0-6 0M9 15a3 3 0 1 0 6 0"/>
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+            </svg>
+        </a>
+        <a href="Flight-Carrito.html" class="topbar-icono">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-img">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                <path d="M3 6h18"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="contador">0</span>
+        </a>
+        <span class="topbar-total">U$D 0.00</span>
+        <a href="Flight-Usuario.html" class="topbar-login">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-img">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+        </a>
+    </div>
+</section>
+
+
+<header>
+    <h1 class="productos-titulo">Procesadores Intel</h1>
+</header>
+
+<main class="contenedor-producto">
+    <div class="producto">
+        <a href="Flight-Productointel1.html">
+            <img src="../assets/productos-detalle/ProcesadorIntel-1.png" alt="Procesador Intel Core I9 14900k" width="150">
+            <h2>Intel Core i9-14900K</h2>
+        </a>
+        <p data-precio-usd="440">Precio: US$440</p>
+    </div>
+
+    <div class="producto">
+        <a href="Flight-Productointel2.html">
+            <img src="../assets/productos-detalle/ProcesadorIntel-2.png" alt="Procesador Intel Core I7 14700k" width="150">
+            <h2>Intel Core i7-14700K</h2>
+        </a>
+        <p data-precio-usd="320">Precio: US$320</p>
+    </div>
+
+    <div class="producto">
+        <a href="Flight-Productointel3.html">
+            <img src="../assets/productos-detalle/ProcesadorIntel-3.png" alt="Procesador Intel Core I3 14100f" width="150">
+            <h2>Intel Core i3-14100F</h2>
+        </a>
+        <p data-precio-usd="90">Precio: US$90</p>
+    </div>
+
+    <div class="producto">
+        <a href="Flight-Productointel4.html">
+            <img src="../assets/productos-detalle/ProcesadorIntel-4.png" alt="Procesador Intel Core I5 14600k" width="150">
+            <h2>Intel Core i5-14600K</h2>
+        </a>
+        <p data-precio-usd="190">Precio: US$190</p>
+    </div>
+
+    <div class="producto">
+        <a href="Flight-Productointel5.html">
+            <img src="../assets/productos-detalle/ProcesadorIntel-5.png" alt="Procesador Intel Core I9 13900k" width="150">
+            <h2>Intel Core i9-13900K</h2>
+        </a>
+        <p data-precio-usd="590">Precio: US$590</p>
+    </div>
+</main>
+
+    <script src="../js/flight-funciones.js"></script>
+    <script>
+        document.getElementById('icono-moneda').addEventListener('click', (e) => {
+            e.preventDefault();
+            mostrarSelectorMoneda();
+        });
+    </script>
+</body>
+</html>

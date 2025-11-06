@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMD Ryzen 5 5600X</title>
+    <link rel="icon" type="image/png"
+        href="../assets/logo/icon.png">
+    <link rel="stylesheet"
+        href="../css/estiloamd4.css">
+    <link rel="stylesheet" href="../css/estilos-comunes.css">
+</head>
+
+<body>
+
+    <div class="topbar-terciaria">
+        <div class="topbar-terciaria-left">
+            <a href="../index.html">
+                <img src="../assets/logo/imag_2sin_azul.png"
+                    alt="Logo Flight" class="topbar-terciaria-logo">
+            </a>
+        </div>
+
+        <div class="topbar-terciaria-center">
+            <form class="topbar-terciaria-form">
+                <input type="text" class="topbar-terciaria-input" placeholder="Buscar productos...">
+                <button type="submit" class="topbar-terciaria-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="topbar-terciaria-icono">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <div class="topbar-terciaria-right">
+            <a href="Flight-Favoritos.html" class="topbar-terciaria-icono-link">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="topbar-terciaria-img">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/>
+                </svg>
+                <span class="contador-terciaria">0</span>
+            </a>
+            <a href="#" class="topbar-terciaria-icono-link" id="icono-moneda-terciaria">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="topbar-terciaria-img">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v12M15 9a3 3 0 1 0-6 0M9 15a3 3 0 1 0 6 0"/>
+                    <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+                </svg>
+            </a>
+            <a href="Flight-Carrito.html" class="topbar-terciaria-icono-link">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="topbar-terciaria-img">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                    <path d="M3 6h18"/>
+                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                <span class="contador-terciaria">0</span>
+            </a>
+            <a href="Flight-Usuario.html" class="topbar-terciaria-icono-link">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="topbar-terciaria-img">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <header>
+        <h1 class="titulo-principal">AMD Ryzen 5 5600X</h1>
+        <div class="titulo-animado"></div>
+    </header>
+
+    <main class="producto-detalle">
+        <div class="producto-imagen">
+            <img src="../assets/productos-detalle/ProcesadorAmd-4.png"
+                alt="Procesador AMD Ryzen 5 5600X" width="300">
+        </div>
+
+        <div class="producto-info">
+            <p class="producto-precio" data-precio-usd="179"><strong>Precio:</strong> US$179</p>
+            <p><strong>Descripción:</strong> El AMD Ryzen 5 5600X ofrece 6 núcleos y 12 hilos, con una frecuencia turbo de hasta 4.6 GHz. Ideal para gaming y productividad diaria en plataformas AM4, con soporte para memoria DDR4. Excelente eficiencia y rendimiento por su precio.</p>
+
+            <button class="boton-comprar" onclick="comprarProducto()">Comprar ahora</button>
+            <button class="boton-favorito" id="btn-favorito" onclick="toggleFavorito()">Agregar a favoritos</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Flight Hardware Store | Todos los derechos reservados</p>
+    </footer>
+
+    <script src="../js/flight-funciones.js"></script>
+    <script>
+        const producto = {
+            id: 'amd4',
+            nombre: 'Ryzen 5 5600X',
+            precioUSD: 179,
+            categoria: 'Procesadores AMD'
+        };
+
+        function comprarProducto() {
+            agregarAlCarrito(producto);
+        }
+
+        function toggleFavorito() {
+            const btnFavorito = document.getElementById('btn-favorito');
+            if (esFavorito(producto.id)) {
+                quitarFavorito(producto.id);
+                btnFavorito.textContent = 'Agregar a favoritos';
+                btnFavorito.classList.remove('activo');
+            } else {
+                agregarFavorito(producto);
+                btnFavorito.textContent = 'En favoritos';
+                btnFavorito.classList.add('activo');
+            }
+        }
+
+        function actualizarEstadoFavorito() {
+            const btnFavorito = document.getElementById('btn-favorito');
+            if (btnFavorito) {
+                if (esFavorito(producto.id)) {
+                    btnFavorito.textContent = 'En favoritos';
+                    btnFavorito.classList.add('activo');
+                } else {
+                    btnFavorito.textContent = 'Agregar a favoritos';
+                    btnFavorito.classList.remove('activo');
+                }
+            }
+        }
+
+        function actualizarContadoresTerciaria() {
+            const favoritos = obtenerFavoritos();
+            const carrito = obtenerCarrito();
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            
+            const contadores = document.querySelectorAll('.contador-terciaria');
+            contadores.forEach((contador) => {
+                const parent = contador.closest('.topbar-terciaria-icono-link');
+                if (parent && parent.href.includes('favoritos')) {
+                    contador.textContent = favoritos.length;
+                    contador.style.display = favoritos.length > 0 ? 'inline' : 'none';
+                } else if (parent && parent.href.includes('carrito')) {
+                    contador.textContent = totalItems;
+                    contador.style.display = totalItems > 0 ? 'inline' : 'none';
+                }
+            });
+        }
+
+        const iconoMoneda = document.getElementById('icono-moneda-terciaria');
+        if (iconoMoneda) {
+            iconoMoneda.addEventListener('click', (e) => {
+                e.preventDefault();
+                mostrarSelectorMoneda();
+            });
+        }
+
+        actualizarEstadoFavorito();
+        actualizarPrecios();
+        actualizarContadoresTerciaria();
+    </script>
+</body>
+
+</html>

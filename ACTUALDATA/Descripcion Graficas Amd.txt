@@ -1,0 +1,15 @@
+GIGABYTE GAMING RX 7900 XTX
+La Gigabyte GAMING RX 7900 XTX está equipada con 24 GB de memoria GDDR6 en interfaz de 384 bits, basada en la arquitectura RDNA 3 (Navi 31). Ofrece rendimiento extremo en 4K, con Infinity Cache de segunda generación, soporte PCIe 4.0 y tecnologías FSR y Radeon Super Resolution.
+
+
+GIGABYTE GAMING RX 9070 XT
+La Gigabyte GAMING RX 9070 XT pertenece a la nueva serie RDNA 4 (RX 9000), con 16 GB de GDDR6 a 20 Gbps en bus de 256 bits, orientada a gaming en 1440p y 4K eficiente, compatible con FSR 4 y capacidades avanzadas de IA y ray tracing.
+
+GIGABYTE GAMING RX 7900 XT
+La Gigabyte GAMING RX 7900 XT utiliza la arquitectura RDNA 3 y brinda 20 GB o 24 GB de GDDR6 (según variante AIB), con configuración de 320 GB/s de ancho de banda compatible con 4K y rendimiento sólido en trazado de rayos, Infinity Cache y soporte para FidelityFX Super Resolution.
+
+ASRock Phantom Gaming RX 7900 XT
+La ASRock Phantom Gaming RX 7900 XT está basada en RDNA 3, con 20 GB de GDDR6 (o 24 GB según AIB), ofreciendo excelente rendimiento para gaming en alta resolución, buen control térmico y soporte para tecnologías como DisplayPort 2.1, Infinity Cache y upscaling FidelityFX.
+
+ASRock Phantom Gaming RX 7900 XTX
+La ASRock Phantom Gaming RX 7900 XTX es la versión tope de la línea RDNA 3 con 24 GB de GDDR6 en bus de 384 bits, diseñada para gaming extremo en 4K, con gran ancho de banda, cooling robusto, Infinity Cache de segunda generación y soporte para FSR y ray tracing avanzado

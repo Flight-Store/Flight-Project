@@ -1,0 +1,15 @@
+AMD Ryzen 9 9950X3D
+El AMD Ryzen 9 9950X3D es un procesador de próxima generación con 16 núcleos y 32 hilos, potenciado por la tecnología 3D V-Cache para máximo rendimiento en gaming y tareas profesionales. Ofrece frecuencias turbo elevadas, soporte para memoria DDR5 y utiliza el socket AM5.
+
+AMD Ryzen 7 9800X3D
+El AMD Ryzen 7 9800X3D incorpora 8 núcleos y 16 hilos con 3D V-Cache, optimizado para juegos exigentes y cargas de trabajo intensas. Diseñado para la plataforma AM5, soporta DDR5 y brinda una excelente relación rendimiento-consumo.
+
+AMD Ryzen 7 7800X3D
+El AMD Ryzen 7 7800X3D cuenta con 8 núcleos y 16 hilos, e integra tecnología 3D V-Cache que mejora notablemente el rendimiento en juegos. Funciona sobre la plataforma AM5 con soporte DDR5, siendo una de las mejores opciones para gaming de alto nivel.
+
+AMD Ryzen 5 5600X
+El AMD Ryzen 5 5600X ofrece 6 núcleos y 12 hilos, con una frecuencia turbo de hasta 4.6 GHz. Ideal para gaming y productividad diaria en plataformas AM4, con soporte para memoria DDR4. Excelente eficiencia y rendimiento por su precio.
+
+AMD Ryzen 7 5800X
+El AMD Ryzen 7 5800X dispone de 8 núcleos y 16 hilos, alcanzando hasta 4.7 GHz. Ofrece alto rendimiento en juegos y aplicaciones creativas, siendo una opción potente dentro de la plataforma AM4. Compatible con DDR4 y soluciones de refrigeración estándar.
+

@@ -1,0 +1,133 @@
+/* ============================================
+   ESTILOS PARA PÁGINA DE BÚSQUEDA
+   ============================================ */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+.busqueda-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.busqueda-titulo {
+    color: #333;
+    margin: 30px 0 20px 0;
+    font-size: 28px;
+}
+
+.busqueda-termino {
+    color: #666;
+    font-size: 18px;
+    margin-bottom: 30px;
+    font-weight: normal;
+}
+
+.busqueda-resultados {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.resultado-item {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.resultado-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.resultado-item-imagen {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    margin-bottom: 15px;
+}
+
+.resultado-item-info h3 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 18px;
+    min-height: 50px;
+}
+
+.resultado-item-info .categoria {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.resultado-item-info .precio {
+    font-size: 22px;
+    font-weight: bold;
+    color: #41c035;
+    margin: 15px 0;
+}
+
+.resultado-item-acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.resultado-item-acciones button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-agregar-carrito {
+    background-color: #41c035;
+    color: white;
+}
+
+.btn-agregar-carrito:hover {
+    background-color: #35a029;
+}
+
+.btn-ver-producto {
+    background-color: #0d187e;
+    color: white;
+}
+
+.btn-ver-producto:hover {
+    background-color: #0a1358;
+}
+
+.sin-resultados {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.sin-resultados p {
+    font-size: 20px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .busqueda-resultados {
+        grid-template-columns: 1fr;
+    }
+}
+

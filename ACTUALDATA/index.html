@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flight</title>
+    <link rel="icon" type="image/png" href="assets/logo/icon.png" />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <link rel="stylesheet" href="css/estilos-comunes.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section class="topbar">
+   <div class="topbar-left">
+      <a href="index.html">
+        <img
+          class="topbar-logo"
+          src="assets/logo/imag_2sin_azul.png"
+          alt="Flight Logo"
+        />
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <form class="topbar-form">
+        <input type="text" placeholder="Buscar productos..." class="topbar-busqueda" />
+        <button type="submit" class="topbar-buscar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icono-buscar">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="topbar-right">
+      <a href="html/Flight-Favoritos.html" class="topbar-icono">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-img">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/>
+        </svg>
+        <span class="contador">0</span>
+      </a>
+      <a href="#" class="topbar-icono" id="icono-moneda">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-img">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v12M15 9a3 3 0 1 0-6 0M9 15a3 3 0 1 0 6 0"/>
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+        </svg>
+      </a>
+      <a href="html/Flight-Carrito.html" class="topbar-icono">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-img">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+          <path d="M3 6h18"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="contador">0</span>
+      </a>
+      <span class="topbar-total">U$D 0.00</span>
+      <a href="html/Flight-Usuario.html" class="topbar-login">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-img">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </a>
+    </div>
+   </section>
+
+    <div class="fondo-personalizado"></div>
+
+    <section class="section--work">
+      <header>
+
+        
+        <div class="carrusel" id="carrusel-container">
+          <div class="flecha izquierda" onclick="moverslide(-1)">&#10094;</div>
+          <div class="flecha derecha" onclick="moverslide(1)">&#10095;</div>
+
+          <div class="slides">
+            <div class="slide activo">
+              <img
+                src="assets/carrusel/14thGenintel.png"
+                alt="foto1"
+              />
+            </div>
+            
+            <div class="slide">
+              <img
+                src="assets/carrusel/maxresdefault.jpg"
+                alt="foto2"
+              />
+            </div>
+            <div class="slide">
+              <img
+                src="assets/carrusel/nvidiaaorus.jpg"
+                alt="foto3"
+              />
+            </div>
+            <div class="slide">
+              <img
+                src="assets/carrusel/mothercarru.png"
+                alt="foto4"
+              />
+            </div>
+          </div>
+          
+          <div class="indicadores">
+            <span class="indicador activo" onclick="irAlSlide(0)"></span>
+            <span class="indicador" onclick="irAlSlide(1)"></span>
+            <span class="indicador" onclick="irAlSlide(2)"></span>
+            <span class="indicador" onclick="irAlSlide(3)"></span>
+          </div>
+        </div>
+
+        
+        <h1 class="productos-titulo">
+          <span class="productos-texto">PRODUCTOS</span>
+          <span class="productos-glow">PRODUCTOS</span>
+          <span class="productos-glow">PRODUCTOS</span>
+        </h1>
+
+      </header>
+
+      <main class="contenedor-procesadores">
+        <div class="Procesadores">
+          <a href="html/Flight-ProcesadorIntel.html">
+            <img
+              src="assets/productos/intel.png"
+              alt="Procesadores intel"
+              width="150"
+            />
+            <h2>Procesadores Intel</h2>
+          </a>
+        </div>
+
+        <div class="Procesadoresamd">
+          <a href="html/Flight-ProcesadorAmd.html">
+            <img
+              src="assets/productos/amdsf.png"
+              alt="Procesadores Amd"
+              width="150"
+            />
+            <h2>Procesadores Amd</h2>
+          </a>
+        </div>
+
+        <div class="Graficas-Nvidia">
+          <a href="html/Flight-GraficaNvidia.html">
+            <img
+              src="assets/productos/nvidia.png"
+              alt="Graficas Nvidia"
+              width="150"
+            />
+            <h2>Gráficas Nvidia</h2>
+          </a>
+        </div>
+
+        <div class="Graficas-Amd">
+          <a href="html/Flight-GraficaAmd.html">
+            <img
+              src="assets/productos/amd-graficasf.png"
+              alt="Graficas Amd"
+              width="150"
+            />
+            <h2>Gráficas Amd</h2>
+          </a>
+        </div>
+
+        <div class="Motherboards">
+          <a href="html/Flight-Motherboard.html">
+            <img
+              src="assets/productos/motherboard.png"
+              alt="Motheboards"
+              width="150"
+            />
+            <h2>Motherboards</h2>
+          </a>
+        </div>
+      </main>
+
+      <script>
+        let indiceSlide = 0;
+        let intervaloAutoPlay;
+        
+        const slides = document.querySelectorAll(".slide");
+        const indicadores = document.querySelectorAll(".indicador");
+        const totalSlides = slides.length;
+        
+        function moverslide(direccion) {
+          cambiarSlide(indiceSlide + direccion);
+        }
+        
+        function irAlSlide(index) {
+          cambiarSlide(index);
+        }
+        
+        function cambiarSlide(nuevoIndice) {
+          slides[indiceSlide].classList.remove("activo");
+          indicadores[indiceSlide].classList.remove("activo");
+          
+          indiceSlide = (nuevoIndice + totalSlides) % totalSlides;
+          
+          slides[indiceSlide].classList.add("activo");
+          indicadores[indiceSlide].classList.add("activo");
+          
+          reiniciarAutoPlay();
+        }
+        
+        function iniciarAutoPlay() {
+          intervaloAutoPlay = setInterval(() => {
+            cambiarSlide(indiceSlide + 1);
+          }, 8000);
+        }
+        
+        function reiniciarAutoPlay() {
+          clearInterval(intervaloAutoPlay);
+          iniciarAutoPlay();
+        }
+        
+        // Iniciar auto-play al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+          iniciarAutoPlay();
+          
+          // Pausar auto-play al hacer hover sobre el carrusel
+          const carrusel = document.querySelector('.carrusel');
+          carrusel.addEventListener('mouseenter', () => {
+            clearInterval(intervaloAutoPlay);
+          });
+          carrusel.addEventListener('mouseleave', () => {
+            iniciarAutoPlay();
+          });
+        });
+      </script>
+    </section>
+
+    <footer class="footer">
+      <!-- Sección de logos de marcas -->
+      <div class="footer-marcas">
+        <div class="marcas-container">
+          <div class="marca-item marca-lg">
+            <div class="particles-container"></div>
+            <svg width="70" height="60" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="40" fill="#A50034"/>
+              <circle cx="50" cy="50" r="26" fill="#FFFFFF"/>
+              <text x="50" y="60" font-family="Arial Black, sans-serif" font-size="24" font-weight="900" fill="#A50034" text-anchor="middle">LG</text>
+            </svg>
+          </div>
+          <div class="marca-item marca-logitech">
+            <div class="particles-container"></div>
+            <svg width="70" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M85 50 C85 69 69 85 50 85 C31 85 15 69 15 50 C15 31 31 15 50 15 C62 15 72 21 78 30 L65 40 C61 35 56 32 50 32 C40 32 32 40 32 50 C32 60 40 68 50 68 C56 68 61 65 65 60 L50 60 L50 47 L85 47 Z" fill="#00B8FC"/>
+            </svg>
+          </div>
+          <div class="marca-item marca-zotac">
+            <div class="particles-container"></div>
+            <svg width="120" height="60" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="100" y="50" font-family="Arial Black, sans-serif" font-size="30" font-weight="900" fill="#FFFFFF" text-anchor="middle">ZOTAC</text>
+              <text x="100" y="80" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#FF6600" text-anchor="middle">GAMING</text>
+            </svg>
+          </div>
+          <div class="marca-item marca-xpg">
+            <div class="particles-container"></div>
+            <svg width="100" height="60" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="100" y="50" font-family="Arial Black, sans-serif" font-size="40" font-weight="900" fill="#FF6600" text-anchor="middle">XPG</text>
+              <text x="100" y="80" font-family="Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">ADATA</text>
+            </svg>
+          </div>
+          <div class="marca-item marca-razer">
+            <div class="particles-container"></div>
+            <svg width="100" height="60" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="100" y="55" font-family="Arial Black, sans-serif" font-size="40" font-weight="900" fill="#00FF00" text-anchor="middle">RAZER</text>
+            </svg>
+          </div>
+          <div class="marca-item marca-dxracer">
+            <div class="particles-container"></div>
+            <svg width="120" height="60" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="100" y="55" font-family="Arial Black, sans-serif" font-size="38" font-weight="900" fill="#FFFFFF" text-anchor="middle">DXRACER</text>
+            </svg>
+          </div>
+          <div class="marca-item marca-hyperx">
+            <div class="particles-container"></div>
+            <svg width="120" height="60" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="100" y="55" font-family="Arial Black, sans-serif" font-size="38" font-weight="900" fill="#FF0000" text-anchor="middle">HYPERX</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-contenido">
+        <div class="footer-columna">
+          <h3 class="footer-titulo">EMPRESA</h3>
+          <ul class="footer-lista">
+            <li><a href="#">Sobre nosotros</a></li>
+            <li><a href="#">Envíos</a></li>
+            <li><a href="#">Políticas de garantía</a></li>
+            <li><a href="#">Trabaja con nosotros</a></li>
+            <li><a href="#">Privacidad</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-columna">
+          <h3 class="footer-titulo">IMPUESTOS</h3>
+          <p class="footer-texto">Todos los precios están expresados en dólares americanos e incluyen impuestos.</p>
+        </div>
+
+        <div class="footer-columna">
+          <h3 class="footer-titulo">IMAGENES</h3>
+          <p class="footer-texto">Las imágenes de los productos son meramente ilustrativas, si desea conocer detalles específicos de un producto por favor pongase en contacto con nosotros.</p>
+        </div>
+
+        <div class="footer-columna">
+          <h3 class="footer-titulo">NUESTRAS REDES</h3>
+          <div class="footer-redes">
+            <a href="html/Flight-Facebook.html" class="red-social facebook" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+            <a href="html/Flight-YouTube.html" class="red-social youtube" aria-label="YouTube">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+            <a href="html/Flight-Instagram.html" class="red-social instagram" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <a href="html/Flight-TikTok.html" class="red-social tiktok" aria-label="TikTok">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+              </svg>
+            </a>
+            <a href="html/Flight-Twitter.html" class="red-social twitter" aria-label="Twitter">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+              </svg>
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&to=flightproject2025@gmail.com" target="_blank" class="red-social gmail" aria-label="Gmail">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
+              </svg>
+            </a>
+          </div>
+          <div class="footer-tarjetas">
+            <img src="assets/tarjetas/metodos_Tarjetas.png" alt="Tarjetas de pago" class="imagen-tarjetas">
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloques informativos -->
+      <div class="footer-bloques">
+        <div class="bloque-info">
+          <div class="bloque-icono">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 3h15v13H1zM16 3h6l-2 13H16V3z"/>
+              <path d="M5 8h8M5 12h8"/>
+              <circle cx="8.5" cy="17.5" r="1.5"/>
+              <circle cx="20.5" cy="17.5" r="1.5"/>
+            </svg>
+          </div>
+          <h4 class="bloque-titulo">Envíos y entregas</h4>
+          <p class="bloque-texto">Dentro de todo el país</p>
+        </div>
+
+        <div class="bloque-info">
+          <div class="bloque-icono garantia-icono">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <h4 class="bloque-titulo">Garantía</h4>
+          <p class="bloque-texto">Relación comercial segura</p>
+        </div>
+
+        <div class="bloque-info">
+          <div class="bloque-icono">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <path d="M12 17h.01"/>
+            </svg>
+          </div>
+          <h4 class="bloque-titulo">Preguntas frecuentes</h4>
+          <p class="bloque-texto">Ayuda general</p>
+        </div>
+
+        <div class="bloque-info">
+          <div class="bloque-icono">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <path d="M13 8H7M17 12H7"/>
+            </svg>
+          </div>
+          <h4 class="bloque-titulo">Contacto</h4>
+          <p class="bloque-texto">Comunicación directa</p>
+        </div>
+      </div>
+
+      <div class="footer-separador"></div>
+      <div class="footer-copyright">
+        <div class="copyright-contenido">
+          <p>Flight eCommerce. © 2025. Todo los derechos reservados.</p>
+          <div class="ssl-badge">
+            <div class="ssl-icono">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <div class="ssl-texto">
+              <span class="ssl-title">SSL Secure Connection</span>
+              <span class="ssl-subtitle">Compra segura. Tus datos están protegidos.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="js/flight-funciones.js"></script>
+    <script>
+      document.getElementById('icono-moneda').addEventListener('click', (e) => {
+        e.preventDefault();
+        mostrarSelectorMoneda();
+      });
+
+      // Efectos de partículas para logos de marcas
+      document.querySelectorAll('.marca-item').forEach(marcaItem => {
+        let particles = [];
+        let animationFrame = null;
+
+        function createParticle(x, y) {
+          const particle = document.createElement('div');
+          particle.className = 'particle';
+          
+          // Obtener el color de la marca
+          const computedStyle = window.getComputedStyle(marcaItem);
+          const color = computedStyle.getPropertyValue('--particle-color') || '#FFFFFF';
+          particle.style.background = color;
+          
+          // Posición inicial
+          particle.style.left = `${x}px`;
+          particle.style.top = `${y}px`;
+          
+          // Dirección aleatoria
+          const angle = Math.random() * Math.PI * 2;
+          const distance = 30 + Math.random() * 40;
+          const dx = Math.cos(angle) * distance;
+          const dy = Math.sin(angle) * distance;
+          
+          particle.style.setProperty('--x', `${dx}px`);
+          particle.style.setProperty('--y', `${dy}px`);
+          
+          marcaItem.appendChild(particle);
+          
+          // Remover después de la animación
+          setTimeout(() => {
+            if (particle.parentNode) {
+              particle.parentNode.removeChild(particle);
+            }
+          }, 1000);
+        }
+
+        function animateParticles() {
+          particles.forEach((particle, index) => {
+            particle.style.opacity = '1';
+          });
+        }
+
+        marcaItem.addEventListener('mouseenter', (e) => {
+          const rect = marcaItem.getBoundingClientRect();
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          
+          // Crear múltiples partículas
+          for (let i = 0; i < 8; i++) {
+            setTimeout(() => {
+              createParticle(centerX, centerY);
+            }, i * 50);
+          }
+        });
+
+        marcaItem.addEventListener('mouseleave', () => {
+          // Limpiar partículas al salir
+          document.querySelectorAll('.marca-item .particle').forEach(particle => {
+            if (particle.parentNode === marcaItem) {
+              particle.remove();
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
+

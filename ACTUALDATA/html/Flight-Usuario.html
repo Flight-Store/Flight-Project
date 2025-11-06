@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Flight</title>
+    <link rel="icon" type="image/png" href="../assets/logo/icon.png">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/estilos-comunes.css">
+    <link rel="stylesheet" href="../css/estilos-usuario.css">
+</head>
+<body>
+    <section class="topbar">
+        <div class="topbar-left">
+            <a href="../index.html">
+                <img class="topbar-logo" src="../assets/logo/imag_2sin_azul.png" alt="Flight Logo">
+            </a>
+        </div>
+        <div class="topbar-center">
+            <form class="topbar-form">
+                <input type="text" placeholder="Buscar productos..." class="topbar-busqueda">
+                <button type="submit" class="topbar-buscar">
+                    <img src="../assets/iconos/lupa.png" alt="Buscar" class="icono-buscar">
+                </button>
+            </form>
+        </div>
+        <div class="topbar-right">
+            <a href="Flight-Favoritos.html" class="topbar-icono">
+                <img src="../assets/iconos/favorito.png" alt="Favoritos" class="icono-img">
+                <span class="contador">0</span>
+            </a>
+            <a href="#" class="topbar-icono" id="icono-moneda">
+                <img src="../assets/iconos/moneda.png" alt="Cambio de moneda" class="icono-img">
+            </a>
+            <a href="Flight-Carrito.html" class="topbar-icono">
+                <img src="../assets/iconos/carrito.png" alt="Carrito" class="icono-img">
+                <span class="contador">0</span>
+            </a>
+            <span class="topbar-total">U$D 0.00</span>
+            <a href="Flight-Usuario.html" class="topbar-login">
+                <img src="../assets/iconos/usuario.png" alt="Usuario" class="icono-img">
+            </a>
+        </div>
+    </section>
+
+    <div class="usuario-container">
+        <div class="usuario-card">
+            <div id="formulario-login" class="formulario-login">
+                <h1>Iniciar Sesión</h1>
+                <div id="mensaje-error" class="mensaje-error"></div>
+                <div id="mensaje-exito" class="mensaje-exito"></div>
+                <form id="login-form">
+                    <div class="formulario-grupo">
+                        <label for="email-login">Email:</label>
+                        <input type="email" id="email-login" required>
+                    </div>
+                    <div class="formulario-grupo">
+                        <label for="password-login">Contraseña:</label>
+                        <input type="password" id="password-login" required>
+                    </div>
+                    <button type="submit" class="btn-formulario">Iniciar Sesión</button>
+                </form>
+                <div class="divisor"><span>o</span></div>
+                <button class="btn-formulario btn-formulario-secundario" onclick="mostrarRegistro()">Crear cuenta</button>
+            </div>
+
+            <div id="formulario-registro" class="formulario-registro oculto">
+                <h1>Crear Cuenta</h1>
+                <div id="mensaje-error-registro" class="mensaje-error"></div>
+                <div id="mensaje-exito-registro" class="mensaje-exito"></div>
+                <form id="registro-form">
+                    <div class="formulario-grupo">
+                        <label for="nombre-registro">Nombre:</label>
+                        <input type="text" id="nombre-registro" required>
+                    </div>
+                    <div class="formulario-grupo">
+                        <label for="email-registro">Email:</label>
+                        <input type="email" id="email-registro" required>
+                    </div>
+                    <div class="formulario-grupo">
+                        <label for="password-registro">Contraseña:</label>
+                        <input type="password" id="password-registro" required>
+                    </div>
+                    <div class="formulario-grupo">
+                        <label for="password-confirm">Confirmar Contraseña:</label>
+                        <input type="password" id="password-confirm" required>
+                    </div>
+                    <button type="submit" class="btn-formulario">Registrarse</button>
+                </form>
+                <div class="divisor"><span>o</span></div>
+                <button class="btn-formulario btn-formulario-secundario" onclick="mostrarLogin()">Ya tengo cuenta</button>
+            </div>
+
+            <div id="usuario-info" class="usuario-info oculto">
+                <h2>Bienvenido, <span id="nombre-usuario"></span></h2>
+                <p>Email: <span id="email-usuario"></span></p>
+                <button class="btn-cerrar-sesion" onclick="cerrarSesionUsuario()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/flight-funciones.js"></script>
+    <script>
+        function mostrarLogin() {
+            document.getElementById('formulario-login').classList.remove('oculto');
+            document.getElementById('formulario-registro').classList.add('oculto');
+            document.getElementById('usuario-info').classList.add('oculto');
+        }
+
+        function mostrarRegistro() {
+            document.getElementById('formulario-login').classList.add('oculto');
+            document.getElementById('formulario-registro').classList.remove('oculto');
+            document.getElementById('usuario-info').classList.add('oculto');
+        }
+
+        function mostrarInfoUsuario() {
+            const usuario = obtenerUsuarioActual();
+            if (usuario) {
+                document.getElementById('formulario-login').classList.add('oculto');
+                document.getElementById('formulario-registro').classList.add('oculto');
+                document.getElementById('usuario-info').classList.remove('oculto');
+                document.getElementById('nombre-usuario').textContent = usuario.nombre;
+                document.getElementById('email-usuario').textContent = usuario.email;
+            } else {
+                mostrarLogin();
+            }
+        }
+
+        function cerrarSesionUsuario() {
+            cerrarSesion();
+            mostrarLogin();
+            actualizarEstadoUsuario();
+        }
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email-login').value;
+            const password = document.getElementById('password-login').value;
+            const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+            const usuario = usuarios.find(u => u.email === email && u.password === password);
+
+            if (usuario) {
+                guardarUsuarioActual(usuario);
+                mostrarInfoUsuario();
+                actualizarEstadoUsuario();
+            } else {
+                document.getElementById('mensaje-error').textContent = 'Email o contraseña incorrectos';
+                document.getElementById('mensaje-error').classList.add('mostrar');
+            }
+        });
+
+        document.getElementById('registro-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre-registro').value;
+            const email = document.getElementById('email-registro').value;
+            const password = document.getElementById('password-registro').value;
+            const passwordConfirm = document.getElementById('password-confirm').value;
+
+            if (password !== passwordConfirm) {
+                document.getElementById('mensaje-error-registro').textContent = 'Las contraseñas no coinciden';
+                document.getElementById('mensaje-error-registro').classList.add('mostrar');
+                return;
+            }
+
+            let usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+            if (usuarios.find(u => u.email === email)) {
+                document.getElementById('mensaje-error-registro').textContent = 'Este email ya está registrado';
+                document.getElementById('mensaje-error-registro').classList.add('mostrar');
+                return;
+            }
+
+            const nuevoUsuario = { nombre, email, password };
+            usuarios.push(nuevoUsuario);
+            localStorage.setItem('usuarios', JSON.stringify(usuarios));
+            guardarUsuarioActual(nuevoUsuario);
+            mostrarInfoUsuario();
+            actualizarEstadoUsuario();
+        });
+
+        document.getElementById('icono-moneda').addEventListener('click', (e) => {
+            e.preventDefault();
+            mostrarSelectorMoneda();
+        });
+
+        mostrarInfoUsuario();
+    </script>
+</body>
+</html>
+

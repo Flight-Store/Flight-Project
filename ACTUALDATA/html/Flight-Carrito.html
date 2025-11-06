@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - Flight</title>
+    <link rel="icon" type="image/png" href="../assets/logo/icon.png">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/estilos-comunes.css">
+    <link rel="stylesheet" href="../css/estilos-carrito.css">
+</head>
+<body>
+    <section class="topbar">
+        <div class="topbar-left">
+            <a href="../index.html">
+                <img class="topbar-logo" src="../assets/logo/imag_2sin_azul.png" alt="Flight Logo">
+            </a>
+        </div>
+        <div class="topbar-center">
+            <form class="topbar-form">
+                <input type="text" placeholder="Buscar productos..." class="topbar-busqueda">
+                <button type="submit" class="topbar-buscar">
+                    <img src="../assets/iconos/lupa.png" alt="Buscar" class="icono-buscar">
+                </button>
+            </form>
+        </div>
+        <div class="topbar-right">
+            <a href="Flight-Favoritos.html" class="topbar-icono">
+                <img src="../assets/iconos/favorito.png" alt="Favoritos" class="icono-img">
+                <span class="contador">0</span>
+            </a>
+            <a href="#" class="topbar-icono" id="icono-moneda">
+                <img src="../assets/iconos/moneda.png" alt="Cambio de moneda" class="icono-img">
+            </a>
+            <a href="Flight-Carrito.html" class="topbar-icono">
+                <img src="../assets/iconos/carrito.png" alt="Carrito" class="icono-img">
+                <span class="contador">0</span>
+            </a>
+            <span class="topbar-total">U$D 0.00</span>
+            <a href="Flight-Usuario.html" class="topbar-login">
+                <img src="../assets/iconos/usuario.png" alt="Usuario" class="icono-img">
+            </a>
+        </div>
+    </section>
+
+    <div class="carrito-container">
+        <h1 class="carrito-titulo">Carrito de Compras</h1>
+        <div id="carrito-vacio" class="carrito-vacio" style="display: none;">
+            <p>Tu carrito está vacío</p>
+            <a href="../index.html" class="btn-continuar-comprando">Continuar comprando</a>
+        </div>
+        <div id="carrito-contenido" style="display: none;">
+            <div class="carrito-items" id="carrito-items"></div>
+            <div class="carrito-resumen">
+                <h2>Resumen de compra</h2>
+                <div class="resumen-linea">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">U$D 0.00</span>
+                </div>
+                <div class="resumen-linea">
+                    <span>Total:</span>
+                    <span class="resumen-total" id="total">U$D 0.00</span>
+                </div>
+                <button class="btn-finalizar-compra" id="btn-finalizar">Finalizar compra</button>
+                <a href="../index.html" class="btn-continuar-comprando">Continuar comprando</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/flight-funciones.js"></script>
+    <script>
+        // Mapeo de productos con sus imágenes
+        const MAPEO_PRODUCTOS = {
+            'intel1': { nombre: 'Intel Core i9-14900K', imagen: 'ProcesadorIntel-1.png' },
+            'intel2': { nombre: 'Intel Core i7-14700K', imagen: 'ProcesadorIntel-2.png' },
+            'intel3': { nombre: 'Intel Core i3-14100F', imagen: 'ProcesadorIntel-3.png' },
+            'intel4': { nombre: 'Intel Core i5-14600K', imagen: 'ProcesadorIntel-4.png' },
+            'intel5': { nombre: 'Intel Core i9-13900K', imagen: 'ProcesadorIntel-5.png' },
+            'amd1': { nombre: 'Ryzen 9 9950X3D', imagen: 'ProcesadorAmd-1.png' },
+            'amd2': { nombre: 'Ryzen 7 9800X3D', imagen: 'ProcesadorAmd-2.png' },
+            'amd3': { nombre: 'Ryzen 7 7800X3D', imagen: 'ProcesadorAmd-3.png' },
+            'amd4': { nombre: 'Ryzen 5 5600X', imagen: 'ProcesadorAmd-4.png' },
+            'amd5': { nombre: 'Ryzen 7 5800X', imagen: 'ProcesadorAmd-5.png' },
+            'nvidia1': { nombre: 'PNY GeForce RTX 4090 24GB', imagen: 'GraficaNvidia-1.png' },
+            'nvidia2': { nombre: 'ASUS ROG Strix GeForce RTX 4080 OC', imagen: 'GraficaNvidia-2.png' },
+            'nvidia3': { nombre: 'ASUS ROG Astral GeForce RTX 5080', imagen: 'GraficaNvidia-3.png' },
+            'nvidia4': { nombre: 'ASUS ROG Astral GeForce RTX 5090', imagen: 'GraficaNvidia-4.png' },
+            'nvidia5': { nombre: 'ASUS ROG Strix GeForce RTX 4090 OC', imagen: 'GraficaNvidia-5.png' },
+            'gramd1': { nombre: 'GIGABYTE GAMING RX 7900 XTX', imagen: 'GraficaAmd-1.png' },
+            'gramd2': { nombre: 'GIGABYTE GAMING RX 9070 XT', imagen: 'GraficaAmd-2.webp' },
+            'gramd3': { nombre: 'GIGABYTE GAMING RX 7900 XT', imagen: 'GraficaAmd-3.webp' },
+            'gramd4': { nombre: 'ASROCK PHANTOM GAMING RX 7900 XT', imagen: 'GraficaAmd-4.png' },
+            'gramd5': { nombre: 'ASROCK PHANTOM GAMING RX 7900 XTX', imagen: 'GraficaAmd-5.png' },
+            'mother1': { nombre: 'ASRock X870E Taichi', imagen: 'Motherboard-1.png' },
+            'mother2': { nombre: 'B650E AORUS MASTER', imagen: 'Motherboard-2.png' },
+            'mother3': { nombre: 'MSI MAG Z790 Tomahawk WiFi', imagen: 'Motherboard-3.png' },
+            'mother4': { nombre: 'ASUS ROG Strix Z790E Gaming WiFi', imagen: 'Motherboard-4.png' },
+            'mother5': { nombre: 'MSI MPG B650 Carbon WiFi', imagen: 'Motherboard-5.png' }
+        };
+
+        function renderizarCarrito() {
+            const carrito = obtenerCarrito();
+            const carritoVacio = document.getElementById('carrito-vacio');
+            const carritoContenido = document.getElementById('carrito-contenido');
+            const carritoItems = document.getElementById('carrito-items');
+
+            if (carrito.length === 0) {
+                carritoVacio.style.display = 'block';
+                carritoContenido.style.display = 'none';
+                return;
+            }
+
+            carritoVacio.style.display = 'none';
+            carritoContenido.style.display = 'block';
+
+            carritoItems.innerHTML = '';
+            carrito.forEach(item => {
+                const productoInfo = MAPEO_PRODUCTOS[item.id] || { nombre: item.nombre, imagen: '' };
+                const precioConvertido = convertirPrecio(item.precioUSD);
+                const precioTotal = precioConvertido * item.cantidad;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'carrito-item';
+                itemDiv.innerHTML = `
+                    <img src="../assets/productos-detalle/${productoInfo.imagen}" 
+                         alt="${productoInfo.nombre}" class="carrito-item-imagen">
+                    <div class="carrito-item-info">
+                        <h3>${productoInfo.nombre}</h3>
+                        <div class="precio" data-precio-usd="${item.precioUSD}">${formatearPrecio(precioConvertido)}</div>
+                    </div>
+                    <div class="carrito-item-controles">
+                        <div class="cantidad-control">
+                            <button onclick="actualizarCantidadCarrito('${item.id}', ${item.cantidad - 1})">-</button>
+                            <span>${item.cantidad}</span>
+                            <button onclick="actualizarCantidadCarrito('${item.id}', ${item.cantidad + 1})">+</button>
+                        </div>
+                        <button class="btn-eliminar" onclick="quitarDelCarrito('${item.id}'); renderizarCarrito();">Eliminar</button>
+                    </div>
+                `;
+                carritoItems.appendChild(itemDiv);
+            });
+
+            actualizarResumen();
+            actualizarPrecios();
+        }
+
+        function actualizarResumen() {
+            const total = calcularTotalCarrito();
+            const totalConvertido = convertirPrecio(total);
+            document.getElementById('subtotal').textContent = formatearPrecio(totalConvertido);
+            document.getElementById('total').textContent = formatearPrecio(totalConvertido);
+        }
+
+        document.getElementById('icono-moneda').addEventListener('click', (e) => {
+            e.preventDefault();
+            mostrarSelectorMoneda();
+        });
+
+        document.getElementById('btn-finalizar').addEventListener('click', () => {
+            const usuario = obtenerUsuarioActual();
+            if (!usuario) {
+                alert('Por favor, inicia sesión para finalizar la compra');
+                window.location.href = 'Flight-Usuario.html';
+                return;
+            }
+            alert('¡Compra realizada con éxito! Gracias por tu compra.');
+            localStorage.removeItem('carrito');
+            renderizarCarrito();
+            actualizarContadorCarrito();
+            actualizarTotalCarrito();
+        });
+
+        renderizarCarrito();
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,182 @@
+/* ============================================
+   ESTILOS PARA PÁGINA DE USUARIO
+   ============================================ */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+.usuario-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.usuario-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.usuario-card h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+.formulario-grupo {
+    margin-bottom: 25px;
+}
+
+.formulario-grupo label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+    font-size: 16px;
+}
+
+.formulario-grupo input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.formulario-grupo input:focus {
+    outline: none;
+    border-color: #41c035;
+}
+
+.btn-formulario {
+    width: 100%;
+    padding: 16px;
+    background-color: #41c035;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-formulario:hover {
+    background-color: #35a029;
+}
+
+.btn-formulario-secundario {
+    background-color: #0d187e;
+    margin-top: 15px;
+}
+
+.btn-formulario-secundario:hover {
+    background-color: #0a1358;
+}
+
+.divisor {
+    text-align: center;
+    margin: 30px 0;
+    position: relative;
+}
+
+.divisor::before,
+.divisor::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background-color: #ddd;
+}
+
+.divisor::before {
+    left: 0;
+}
+
+.divisor::after {
+    right: 0;
+}
+
+.divisor span {
+    background-color: white;
+    padding: 0 15px;
+    color: #666;
+    position: relative;
+}
+
+.mensaje-error {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border-left: 4px solid #c62828;
+    display: none;
+}
+
+.mensaje-error.mostrar {
+    display: block;
+}
+
+.mensaje-exito {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border-left: 4px solid #2e7d32;
+    display: none;
+}
+
+.mensaje-exito.mostrar {
+    display: block;
+}
+
+.usuario-info {
+    text-align: center;
+    padding: 20px;
+}
+
+.usuario-info h2 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.usuario-info p {
+    color: #666;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.btn-cerrar-sesion {
+    width: 100%;
+    padding: 14px;
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cerrar-sesion:hover {
+    background-color: #ee5a5a;
+}
+
+.oculto {
+    display: none;
+}
+
